@@ -1,0 +1,30 @@
+-- CRUD (Update & Delete): modifying and removing rows safely with WHERE
+
+CREATE TABLE support_tickets (
+    ticket_id INT PRIMARY KEY,
+    subject   VARCHAR(120) NOT NULL,
+    priority  VARCHAR(20) NOT NULL,
+    status    VARCHAR(20) NOT NULL
+);
+
+INSERT INTO support_tickets VALUES
+    (1, 'Login page timeout', 'HIGH', 'OPEN'),
+    (2, 'Typo on footer', 'LOW', 'OPEN'),
+    (3, 'Test dummy ticket', 'LOW', 'CLOSED'),
+    (4, 'Payment gateway retry', 'HIGH', 'OPEN');
+
+-- Update status for one ticket
+UPDATE support_tickets
+SET status = 'IN_PROGRESS'
+WHERE ticket_id = 1;
+
+-- Update both priority and status for ticket 2
+UPDATE support_tickets
+SET priority = 'MEDIUM', status = 'RESOLVED'
+WHERE ticket_id = 2;
+
+-- Delete only the closed test ticket
+DELETE FROM support_tickets
+WHERE ticket_id = 3;
+
+SELECT * FROM support_tickets;
