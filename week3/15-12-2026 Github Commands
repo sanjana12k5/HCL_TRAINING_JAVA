@@ -1,0 +1,114 @@
+# Git Essentials, SSH, and Branch Workflows
+
+Quick reference for day-to-day Git commands, ignoring files, setting up SSH keys, and managing branches and conflicts.
+
+## 1. Starting and Syncing a Repository
+
+```bash
+# Initialize tracking in an existing project
+git init
+
+# Copy a remote repository to your machine
+git clone git@github.com:username/project.gi…
+
+# Inspect modified and untracked files
+git status
+
+# Stage specific files or everything in the…
+git add app.java
+git add .
+
+# Save a snapshot of staged files
+git commit -m "Implement order service"
+
+# Link local repo to GitHub and upload commi…
+git remote add origin https://github.com/use…
+git branch -M main
+git push -u origin main
+
+# Fetch and merge updates from GitHub
+git pull origin main
+```
+
+## 2. Ignoring Files with `.gitignore`
+
+Add patterns to `.gitignore` so temporary or compiled files never get pushed:
+
+```
+*.class
+*.log
+target/
+out/
+.vscode/
+.idea/
+```
+
+## 3. Setting Up SSH Keys for GitHub
+
+Using SSH avoids entering credentials on every push:
+
+```bash
+# Create an Ed25519 SSH key pair
+ssh-keygen -t ed25519 -C "you@example.com"
+
+# Start the agent and register your private…
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+
+# Print your public key and add it in GitHub…
+cat ~/.ssh/id_ed25519.pub
+
+# Confirm GitHub authentication works
+ssh -T git@github.com
+```
+
+## 4. Working with Branches
+
+```bash
+# Show local branches
+git branch
+
+# Create a new feature branch and switch to…
+git switch -c cart-discount
+
+# Move back to main
+git switch main
+
+# Remove a finished branch
+git branch -d cart-discount
+```
+
+## 5. Merging vs Rebasing
+
+```bash
+# Merge: combines feature history into main
+git switch main
+git merge cart-discount
+
+# Rebase: replays feature commits cleanly on…
+git switch cart-discount
+git rebase main
+```
+
+## 6. Fixing Merge Conflicts
+
+When two branches change the same lines, Git marks the conflict in the file:
+
+```
+<<<<<<< HEAD
+double tax = 0.05;
+=======
+double tax = 0.12;
+>>>>>>> cart-discount
+```
+
+To resolve it:
+
+1. Edit the file to keep the correct code.
+2. Delete the `<<<<<<<`, `=======`, and `>>>>>>>` lines.
+3. Stage and commit the resolved file:
+
+```bash
+git add Billing.java
+git commit -m "Fix tax conflict between main…
+```
