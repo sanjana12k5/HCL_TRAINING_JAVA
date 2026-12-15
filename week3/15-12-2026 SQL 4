@@ -1,0 +1,43 @@
+-- CRUD (Read & Filter): SELECT with WHERE, AND, OR, NOT, and ORDER BY
+
+CREATE TABLE movies (
+    movie_id INT PRIMARY KEY,
+    title    VARCHAR(100),
+    genre    VARCHAR(40),
+    rating   DECIMAL(3, 1),
+    released INT
+);
+
+INSERT INTO movies VALUES
+    (1, 'Inception', 'Sci-Fi', 8.8, 2010),
+    (2, 'Interstellar', 'Sci-Fi', 8.7, 2014),
+    (3, '3 Idiots', 'Drama', 8.4, 2009),
+    (4, 'Top Gun Maverick', 'Action', 8.3, 2022),
+    (5, 'Sample Flop', 'Horror', 4.5, 2020);
+
+-- Read selected columns
+SELECT title, rating FROM movies;
+
+-- Filter by numeric condition
+SELECT title, released
+FROM movies
+WHERE rating >= 8.5;
+
+-- Combine filters with AND / OR
+SELECT title, genre, rating
+FROM movies
+WHERE genre = 'Sci-Fi' AND released > 2012;
+
+SELECT title, genre
+FROM movies
+WHERE genre = 'Drama' OR genre = 'Action';
+
+-- Exclude matching rows with NOT
+SELECT title, genre
+FROM movies
+WHERE NOT genre = 'Horror';
+
+-- Sort top rated movies first
+SELECT title, rating
+FROM movies
+ORDER BY rating DESC;
