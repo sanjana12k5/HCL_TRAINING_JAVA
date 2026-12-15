@@ -1,0 +1,65 @@
+table relationships
+-- Table Relationships: 1-to-1, 1-to-Many, and Many-to-Many
+
+-- 1. One-to-One: each staff member gets exactly one ID badge
+CREATE TABLE staff_members (
+    staff_id INT PRIMARY KEY,
+    name     VARCHAR(80) NOT NULL
+);
+
+CREATE TABLE id_badges (
+    badge_id   INT PRIMARY KEY,
+    staff_id   INT UNIQUE NOT NULL, -- UNIQUE forces a strict 1:1 link
+    badge_code VARCHAR(20) NOT NULL,
+    FOREIGN KEY (staff_id) REFERENCES staff_members(staff_id)
+);
+
+-- 2. One-to-Many: one author writes multiple novels
+CREATE TABLE authors (
+    author_id INT PRIMARY KEY,
+    name      VARCHAR(80) NOT NULL
+);
+
+CREATE TABLE novels (
+    novel_id  INT PRIMARY KEY,
+    title     VARCHAR(120) NOT NULL,
+    author_id INT NOT NULL,
+    FOREIGN KEY (author_id) REFERENCES authors(author_id)
+);
+
+-- 3. Many-to-Many: doctors treat many patients, patients visit many doctors
+CREATE TABLE doctors (
+    doctor_id INT PRIMARY KEY,
+    doc_name  VARCHAR(80) NOT NULL
+);
+
+CREATE TABLE patients (
+    patient_id INT PRIMARY KEY,
+    pat_name   VARCHAR(80) NOT NULL
+);
+
+-- Junction table connecting doctors and patients
+CREATE TABLE appointments (
+    doctor_id  INT,
+    patient_id INT,
+    visit_date VARCHAR(20) NOT NULL,
+    PRIMARY KEY (doctor_id, patient_id),
+    FOREIGN KEY (doctor_id) REFERENCES doctors(doctor_id),
+    FOREIGN KEY (patient_id) REFERENCES patients(patient_id)
+);
+
+-- Sample records
+INSERT INTO staff_members VALUES (1, 'Meera');
+INSERT INTO id_badges VALUES (901, 1, 'EMP-901');
+
+INSERT INTO authors VALUES (1, 'R. K. Narayan');
+INSERT INTO novels VALUES (10, 'Malgudi Days', 1), (11, 'The Guide', 1);
+
+INSERT INTO doctors VALUES (1, 'Dr. Verma'), (2, 'Dr. Iyer');
+INSERT INTO patients VALUES (100, 'Suresh'), (101, 'Kavya');
+INSERT INTO appointments VALUES (1, 100, '2026-12-15'), (1, 101, '2026-12-16'), (2, 100, '2026-12-17');
+
+SELECT d.doc_name, p.pat_name, a.visit_date
+FROM appointments a
+JOIN doctors d  ON a.doctor_id = d.doctor_id
+JOIN patients p ON a.patient_id = p.patient_id;
