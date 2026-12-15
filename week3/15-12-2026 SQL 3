@@ -1,0 +1,23 @@
+crud create
+-- CRUD (Create & Insert): building a table and adding rows
+
+CREATE TABLE vehicles (
+    vehicle_id INT PRIMARY KEY,
+    model      VARCHAR(80) NOT NULL,
+    brand      VARCHAR(50) NOT NULL,
+    price      DECIMAL(10, 2) NOT NULL,
+    year_made  INT NOT NULL
+);
+
+-- Single row insert
+INSERT INTO vehicles (vehicle_id, model, brand, price, year_made)
+VALUES (1, 'Swift', 'Maruti', 750000.00, 2025);
+
+-- Multiple rows insert
+INSERT INTO vehicles (vehicle_id, model, brand, price, year_made)
+VALUES
+    (2, 'City', 'Honda', 1250000.00, 2026),
+    (3, 'Creta', 'Hyundai', 1450000.00, 2026),
+    (4, 'Nexon', 'Tata', 980000.00, 2025);
+
+SELECT * FROM vehicles;
